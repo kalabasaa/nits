@@ -50,8 +50,57 @@ impl Ui {
         }
     }
 
+    /// Styles text, turning every standalone "nits" purple (any case)
+    fn render(&self, text: &str, style: Style) -> String {
+        let lower = text.to_ascii_lowercase();
+        let bytes = lower.as_bytes();
+        let accent = self.fg(PURPLE);
+
+        let paint = |part: &str, style: Style| part.style(style).to_string();
+
+        let mut out = String::new();
+        let mut last = 0;
+        let mut from = 0;
+
+        while let Some(pos) = lower[from..].find("nits") {
+            let start = from + pos;
+            let end = start + 4;
+
+            // Whole word only, so "units" or "limits" are left alone
+            let before_ok = start == 0 || !bytes[start - 1].is_ascii_alphanumeric();
+            let after_ok = end >= bytes.len() || !bytes[end].is_ascii_alphanumeric();
+
+            if before_ok && after_ok {
+                if start > last {
+                    out.push_str(&paint(&text[last..start], style));
+                }
+                out.push_str(&paint(&text[start..end], accent));
+                last = end;
+            }
+            from = end;
+        }
+
+        if last < text.len() {
+            out.push_str(&paint(&text[last..], style));
+        }
+        out
+    }
+
     pub fn line(&self, indent: usize, text: &str, style: Style) {
-        println!("{}{}", " ".repeat(self.margin + indent), text.style(style));
+        println!(
+            "{}{}",
+            " ".repeat(self.margin + indent),
+            self.render(text, style)
+        );
+    }
+
+    /// One line made of differently styled pieces
+    pub fn spans<S: AsRef<str>>(&self, parts: impl IntoIterator<Item = (S, Style)>) {
+        print!("{}", " ".repeat(self.margin));
+        for (text, style) in parts {
+            print!("{}", self.render(text.as_ref(), style));
+        }
+        println!();
     }
 
     /// Prints text, wrapping it to the available width

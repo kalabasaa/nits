@@ -11,14 +11,23 @@ const STYLES: Styles = Styles::styled()
     .literal(Style::new().fg_color(Some(PURPLE)))
     .placeholder(Style::new());
 
-const HELP_TEMPLATE: &str = "\
-{about}
-
-{usage-heading} {usage}
-
-{after-help}
-\x1b[1;38;2;57;231;95mOptions\x1b[0m
-{options}";
+const HELP_TEMPLATE: &str = concat!(
+    "\n",
+    "   \x1b[38;2;57;231;95m███╗   ██╗██╗████████╗███████╗\x1b[0m\n",
+    "   \x1b[38;2;73;203;125m████╗  ██║██║╚══██╔══╝██╔════╝\x1b[0m\n",
+    "   \x1b[38;2;90;175;155m██╔██╗ ██║██║   ██║   ███████╗\x1b[0m\n",
+    "   \x1b[38;2;106;148;186m██║╚██╗██║██║   ██║   ╚════██║\x1b[0m\n",
+    "   \x1b[38;2;123;120;216m██║ ╚████║██║   ██║   ███████║\x1b[0m\n",
+    "   \x1b[38;2;139;92;246m╚═╝  ╚═══╝╚═╝   ╚═╝   ╚══════╝\x1b[0m\n",
+    "\n",
+    "{about}\n",
+    "\n",
+    "{usage-heading} {usage}\n",
+    "\n",
+    "{after-help}\n",
+    "\x1b[1;38;2;57;231;95mOptions\x1b[0m\n",
+    "{options}"
+);
 
 const COMMANDS: &str = "\
 \x1b[1;38;2;57;231;95mNetwork Information\x1b[0m
