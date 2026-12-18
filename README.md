@@ -10,6 +10,8 @@
 
 </div>
 
+> **Status:** Early development. `nits interfaces` is available. The other commands described below are planned and not yet implemented.
+
 ## About
 
 NITS is a Rust-based command-line toolkit for network inspection, monitoring, and security testing, with a focus on identifying web application vulnerabilities based on the OWASP Top 10:2025.
@@ -31,7 +33,7 @@ It aims to provide developers with practical tools to examine network activity, 
 
 ## Planned Commands
 
-These commands describe the intended CLI interface. They are not yet functional.
+These commands describe the intended CLI interface. Only `nits interfaces` is functional so far.
 
 ### General
 
@@ -91,16 +93,16 @@ Only scan systems you own or have explicit permission to test.
 The following show planned usage:
 
 ```bash
-nits interfaces
+nits show
 nits ports
-nits scan https://localhost
-nits scan a5 https://localhost
+nits scan http://localhost:3000
+nits scan a5 http://localhost:3000
 nits report show <scan-id>
 ```
 
 ## Project Structure
 
-Planned directory layout:
+Project layout:
 
 ```text
 nits/
@@ -110,10 +112,12 @@ nits/
 ├── .gitignore
 ├── rules/
 │   └── owasp/
+│       └── .gitkeep
 └── src/
     ├── main.rs
     ├── cli/
     │   ├── mod.rs
+    │   ├── banner.rs
     │   └── commands.rs
     ├── core/
     │   ├── mod.rs
@@ -122,7 +126,18 @@ nits/
     ├── network/
     │   ├── mod.rs
     │   ├── info/
+    │   │   ├── mod.rs
+    │   │   ├── system.rs
+    │   │   ├── interfaces.rs
+    │   │   ├── addresses.rs
+    │   │   ├── ports.rs
+    │   │   └── connections.rs
     │   └── monitor/
+    │       ├── mod.rs
+    │       ├── monitor.rs
+    │       ├── speed.rs
+    │       ├── traffic.rs
+    │       └── trace.rs
     └── security/
         ├── mod.rs
         ├── engine.rs
